@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://exhlhdkliuuvqpkwnlhz.supabase.co; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B1E3A">
+<meta name="robots" content="noindex">
+<title>Schneider Electric × Meska AI | AI Maturity Survey</title>
+<meta name="description" content="A 5-minute survey on how AI is used across Schneider Electric's MEA Zone Solution Center and Regional Application Center.">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meska AI Survey">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Schneider Electric × Meska AI · AI Maturity Survey">
+<meta property="og:description" content="5 minutes. See your AI maturity level and help shape real AI use cases for the MEA team.">
+<meta property="og:image" content="https://aly-salamh.github.io/Aly-Salamh/meska-ai-survey/assets/og.jpg">
+<meta property="og:url" content="https://aly-salamh.github.io/Aly-Salamh/meska-ai-survey/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/se-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2563EB; --navy:#0B1E3A; --royal:#1D4ED8; --sky:#93C5FD; --ice:#EFF6FF; --ice2:#DBEAFE;
+  --text:#1F2937; --muted:#6B7280; --se:#3DCD58; --bg:#F2F5FA;
+  --spring:cubic-bezier(.34,1.56,.64,1); --ease:cubic-bezier(.22,1,.36,1);
+  --r-xl:28px; --r-lg:20px; --r-md:14px;
+  --glass:rgba(255,255,255,.72); --glass-dark:rgba(11,30,58,.55);
+  --sat:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+html{scroll-padding:calc(120px + var(--sat)) 0 calc(120px + var(--sab) + var(--badge,0px))}
+body{font-family:Poppins,"Liberation Sans",Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.5}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea{font:inherit}
+.hidden{display:none!important}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;color:#fff;
+  background:linear-gradient(150deg,#0B1E3A 0%,#14315E 45%,#1D4ED8 130%);padding:calc(18px + var(--sat)) 20px 40px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;animation:float 14s ease-in-out infinite}
+.orb.o1{width:420px;height:420px;background:#2563EB;top:-120px;right:-120px}
+.orb.o2{width:340px;height:340px;background:#3DCD58;opacity:.18;bottom:-120px;left:-100px;animation-delay:-5s}
+.orb.o3{width:260px;height:260px;background:#93C5FD;opacity:.25;top:40%;left:55%;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,25px) scale(1.08)}}
+.wrap{position:relative;max-width:1080px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lockup{display:flex;align-items:center;gap:14px}
+.lockup .meska{height:30px;width:auto}
+.lockup .x{opacity:.55;font-weight:300;font-size:18px}
+.se-chip{white-space:nowrap;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.96);color:#0B1E3A;font-weight:600;font-size:14px;letter-spacing:-.1px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.se-chip img{width:22px;height:22px}
+.se-chip span b{color:#3DCD58;font-weight:600}
+.glass-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);font-size:12px;font-weight:500;letter-spacing:.4px}
+.dot{width:7px;height:7px;border-radius:50%;background:#3DCD58;box-shadow:0 0 0 0 rgba(61,205,88,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,205,88,0)}100%{box-shadow:0 0 0 0 rgba(61,205,88,0)}}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;margin-top:56px}
+.kicker{font-size:11px;font-weight:500;letter-spacing:2.6px;text-transform:uppercase;color:var(--sky)}
+h1{font-size:clamp(34px,5.6vw,58px);line-height:1.04;letter-spacing:-1.6px;font-weight:700;margin:14px 0 18px}
+h1 .grad{background:linear-gradient(90deg,#93C5FD,#fff 60%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.82);max-width:560px;margin:0 0 28px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .35s var(--spring),box-shadow .3s,background .3s,opacity .3s}
+.btn:active{transform:scale(.95)}
+.btn-primary{background:#fff;color:var(--navy);box-shadow:0 10px 30px rgba(37,99,235,.45)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-primary svg{transition:transform .35s var(--spring)}
+.btn-primary:hover svg{transform:translateX(4px)}
+.meta{font-size:13px;color:rgba(255,255,255,.7);display:flex;gap:16px;flex-wrap:wrap}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.hero-card{border-radius:var(--r-xl);padding:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 30px 60px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.25)}
+.hero-card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.hero-card p{margin:0;font-size:13px;color:rgba(255,255,255,.72);font-weight:300}
+.who{display:grid;gap:10px;margin-top:16px}
+.who-item{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--r-md);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  opacity:0;transform:translateY(14px);animation:rise .8s var(--ease) forwards}
+.who-item:nth-child(2){animation-delay:.12s}.who-item:nth-child(3){animation-delay:.24s}
+@keyframes rise{to{opacity:1;transform:none}}
+.who-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#2563EB,#1E40AF);font-weight:700;font-size:14px}
+.who-ic.g{background:linear-gradient(135deg,#3DCD58,#1f9b3a)}
+.who-item b{display:block;font-size:14px;font-weight:600}
+.who-item small{font-size:12px;color:rgba(255,255,255,.65)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{border-radius:var(--r-md);padding:12px;background:rgba(255,255,255,.07);text-align:center}
+.stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.5px}
+.stat small{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--sky)}
+.why{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.why div{padding:18px;border-radius:var(--r-lg);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.why b{display:block;font-size:14px;margin-bottom:4px}
+.why p{margin:0;font-size:13px;color:rgba(255,255,255,.7);font-weight:300}
+.why .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--blue);font-size:12px;font-weight:700;margin-bottom:10px}
+
+.resume{display:none;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:rgba(255,255,255,.8)}
+.resume.on{display:flex}
+.linkbtn{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}
+
+/* =========================================================
+   iOS 27 · Liquid Glass survey
+   ========================================================= */
+.survey{
+  --sbg:#F2F4F8; --card:#FFFFFF; --label:#0B1E3A; --sec:#5A5F6B; --ter:rgba(60,60,67,.3);
+  --sep:rgba(60,60,67,.16); --fill:rgba(118,118,128,.12); --tint:#2563EB; --tint2:#1D4ED8; --red:#FF3B30; --sel:rgba(37,99,235,.08);
+  --g-bg:rgba(255,255,255,.58); --g-brd:rgba(255,255,255,.75); --g-hi:rgba(255,255,255,.9);
+  --r-card:26px; --r-row:18px;
+  min-height:100svh;background:var(--sbg);color:var(--label);padding-bottom:calc(150px + var(--sab) + var(--badge,0px));
+  font-feature-settings:"ss01";
+}
+@media (prefers-color-scheme:dark){
+  .survey{--sbg:#000;--card:#1C1C1E;--label:#F5F7FA;--sec:rgba(235,235,245,.7);--ter:rgba(235,235,245,.3);
+    --sep:rgba(84,84,88,.55);--fill:rgba(118,118,128,.24);--tint:#4C8DFF;--tint2:#2F6BFF;--red:#FF453A;--sel:rgba(76,141,255,.14);
+    --g-bg:rgba(44,44,46,.55);--g-brd:rgba(255,255,255,.12);--g-hi:rgba(255,255,255,.18)}
+}
+/* glass material: blur + saturation + specular rim */
+.glass{position:relative;background:var(--g-bg);border:.5px solid var(--g-brd);
+  backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);
+  box-shadow:inset 0 1px 0 var(--g-hi),inset 0 -.5px 0 rgba(0,0,0,.05),0 8px 28px rgba(11,30,58,.12),0 1px 3px rgba(11,30,58,.08)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.18) 100%);mix-blend-mode:soft-light}
+.press{transition:transform .45s var(--spring),background .25s,box-shadow .3s,opacity .25s}
+.press:active{transform:scale(.94)}
+:focus-visible{outline:3px solid var(--tint,#2563EB);outline-offset:2px;border-radius:12px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- nav bar (floating glass controls + scroll-edge fade) ---- */
+.nav{position:sticky;top:0;z-index:20;padding:calc(8px + var(--sat)) 14px 10px}
+.nav::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;pointer-events:none;
+  background:linear-gradient(var(--sbg) 0%,color-mix(in srgb,var(--sbg) 82%,transparent) 55%,transparent 100%);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  mask-image:linear-gradient(#000 55%,transparent);-webkit-mask-image:linear-gradient(#000 55%,transparent)}
+.nav-in{max-width:720px;margin:0 auto}
+.nav-row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;min-height:44px}
+.circ{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--label)}
+.circ svg{width:20px;height:20px}
+.inl-title{text-align:center;font-weight:600;font-size:16px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  opacity:0;transform:translateY(8px);transition:opacity .3s,transform .45s var(--spring)}
+.nav.compact .inl-title{opacity:1;transform:none}
+.step-pill{height:32px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.step-pill b{color:var(--tint)}
+.caps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 4px 0}
+.caps i{height:4px;border-radius:99px;background:var(--fill);overflow:hidden;position:relative}
+.caps i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,var(--tint),#60A5FA);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--spring)}
+.caps i.done::after{transform:scaleX(1)}
+.caps i.now::after{transform:scaleX(.5)}
+
+/* ---- stage + large title ---- */
+.stage{max-width:720px;margin:0 auto;padding:6px 16px 0;view-transition-name:stage}
+.brandline{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--sec);margin:4px 4px 10px}
+.brandline img.m{height:15px}
+.brandline img.s{width:15px;height:15px}
+.brandline .lm-dark{display:none}
+@media (prefers-color-scheme:dark){.brandline .lm-light{display:none}.brandline .lm-dark{display:inline}}
+.step-kicker{font-size:13px;font-weight:600;color:var(--tint);margin:0 4px;letter-spacing:.1px}
+.big-title{font-size:34px;line-height:1.1;letter-spacing:-.9px;font-weight:700;margin:2px 4px 6px}
+.lead{margin:0 4px 22px;color:var(--sec);font-size:15px;line-height:1.45}
+.step-anim{animation:stepIn .55s var(--ease) both}
+.step-anim.back{animation-name:stepInBack}
+@keyframes stepIn{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes stepInBack{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+::view-transition-old(stage){animation:vtOut .32s var(--ease) both}
+::view-transition-new(stage){animation:vtIn .5s var(--ease) both}
+html[data-dir="back"]::view-transition-old(stage){animation-name:vtOutBack}
+html[data-dir="back"]::view-transition-new(stage){animation-name:vtInBack}
+@keyframes vtOut{to{opacity:0;transform:translateX(-40px) scale(.98);filter:blur(4px)}}
+@keyframes vtIn{from{opacity:0;transform:translateX(48px) scale(.98);filter:blur(4px)}}
+@keyframes vtOutBack{to{opacity:0;transform:translateX(40px) scale(.98);filter:blur(4px)}}
+@keyframes vtInBack{from{opacity:0;transform:translateX(-48px) scale(.98);filter:blur(4px)}}
+
+/* ---- inset grouped sections ---- */
+.q{margin:0 0 26px;scroll-margin:120px 0 140px}
+.hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 16px 7px}
+.q-label{font-weight:600;font-size:15.5px;line-height:1.35;color:var(--label);display:block}
+.q-label .req{color:var(--tint)}
+.cnt{flex:none;font-size:12px;font-weight:600;color:var(--sec);padding:3px 9px;border-radius:99px;background:var(--fill);font-variant-numeric:tabular-nums;transition:color .3s,background .3s}
+.cnt.full{color:#fff;background:var(--tint)}
+.q-hint{font-size:13px;color:var(--sec);margin:-3px 16px 8px;line-height:1.4}
+.card{background:var(--card);border-radius:var(--r-card);overflow:hidden;box-shadow:0 1px 2px rgba(11,30,58,.04);transition:box-shadow .3s}
+.q-err{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--red);margin:8px 16px 0;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s var(--spring),opacity .25s}
+.q-err::before{content:"!";flex:none;width:16px;height:16px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.q.err .q-err{max-height:40px;opacity:1}
+.q.err > .card{box-shadow:0 0 0 1.5px var(--red)}
+.q.err{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+/* list rows */
+.opt{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 16px;font-size:16px;line-height:1.35;position:relative;color:var(--label);transition:background .2s}
+.opt+.opt::after{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.opt.multi+.opt.multi::after{left:54px}
+@media (hover:hover){.opt:hover{background:var(--fill)}}
+.opt:active{background:var(--fill)}
+.opt .tx{flex:1}
+.opt[aria-checked="true"]{background:var(--sel)}
+.opt[aria-checked="true"] .tx{font-weight:500}
+/* single: trailing checkmark */
+.opt .ck{flex:none;width:22px;height:22px;color:var(--tint);opacity:0;transform:scale(.4) rotate(-12deg);transition:opacity .2s,transform .5s var(--spring)}
+.opt[aria-checked="true"] .ck{opacity:1;transform:none}
+/* multi: leading circular check */
+.opt .mk{flex:none;width:26px;height:26px;border-radius:50%;border:1.6px solid var(--ter);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .5s var(--spring)}
+.opt .mk svg{width:15px;height:15px;opacity:0;transform:scale(.3);transition:opacity .2s,transform .5s var(--spring)}
+.opt[aria-checked="true"] .mk{background:var(--tint);border-color:var(--tint);animation:pop .45s var(--spring)}
+.opt[aria-checked="true"] .mk svg{opacity:1;transform:none}
+@keyframes pop{40%{transform:scale(1.22)}}
+.opt[disabled]{opacity:.38;cursor:not-allowed}
+
+/* settings-style form rows */
+.frow{display:grid;grid-template-columns:118px 1fr;align-items:center;min-height:52px;padding:0 16px;position:relative;cursor:text}
+.frow+.frow::after{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.frow.q{margin:0}
+.frow .fl{font-size:16px;font-weight:500;color:var(--label)}
+.frow .fl .req{color:var(--tint)}
+.frow input{border:0;outline:0;background:transparent;font-size:16px;color:var(--label);padding:14px 0;min-width:0;width:100%}
+.frow input::placeholder{color:var(--ter)}
+.frow.err .fl{color:var(--red)}
+.frow.err::before{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--red)}
+.form-errs{margin:8px 16px 0;font-size:13px;color:var(--red);min-height:0}
+.form-errs:empty{display:none}
+.form-foot{margin:8px 16px 0;font-size:13px;color:var(--sec)}
+.formgroup{margin-bottom:26px}
+textarea.field{display:block;width:100%;min-height:110px;border:0;outline:0;resize:vertical;background:transparent;color:var(--label);font-size:16px;line-height:1.45;padding:14px 16px}
+textarea.field::placeholder{color:var(--ter)}
+.tcount{text-align:right;font-size:12px;color:var(--ter);padding:0 14px 10px;font-variant-numeric:tabular-nums}
+
+/* segmented control with glass thumb */
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--fill);border-radius:999px;padding:3px;position:relative}
+.scale .thumb{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:var(--card);
+  box-shadow:0 3px 10px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);transition:transform .6s var(--spring),width .4s var(--spring),opacity .3s;opacity:0}
+.scale button{position:relative;z-index:1;height:44px;border-radius:999px;font-weight:600;font-size:17px;color:var(--sec);transition:color .3s,transform .4s var(--spring)}
+.scale button:active{transform:scale(.9)}
+.scale button[aria-checked="true"]{color:var(--tint)}
+.scale-wrap{background:var(--card);border-radius:var(--r-card);padding:12px}
+.scale-lab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sec);margin:8px 6px 0}
+
+/* ---- floating glass action bar ---- */
+.dock{position:fixed;left:0;right:0;bottom:var(--badge,0px);z-index:30;padding:10px 16px calc(12px + var(--sab));pointer-events:none;transition:bottom .5s var(--spring)}
+.dock-in{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center;pointer-events:none}
+.dock-in > *{pointer-events:auto}
+.dock .circ{width:56px;height:56px;flex:none}
+.dock .circ svg{width:22px;height:22px}
+.cta{flex:1;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:17px;color:#fff;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 88%,#fff),var(--tint2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px color-mix(in srgb,var(--tint) 40%,transparent);overflow:hidden;position:relative}
+.cta::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%);pointer-events:none}
+.cta .lbl{display:inline-flex;align-items:center;gap:8px;animation:morph .45s var(--spring)}
+@keyframes morph{from{opacity:0;transform:translateY(10px) scale(.9);filter:blur(3px)}}
+.cta[disabled]{pointer-events:none;filter:saturate(.7);opacity:.85}
+.cta.final{background:linear-gradient(180deg,#46D764,#21A33E);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px rgba(61,205,88,.4)}
+.spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- Dynamic-Island toast ---- */
+.island{position:fixed;left:50%;top:calc(10px + var(--sat));z-index:60;display:flex;align-items:center;gap:10px;
+  max-width:126px;min-height:38px;padding:8px 16px 8px 9px;border-radius:999px;background:#000;color:#fff;overflow:hidden;white-space:nowrap;
+  box-shadow:0 12px 34px rgba(0,0,0,.35);transform:translate(-50%,-160%) scale(.7);opacity:0;
+  transition:transform .55s var(--spring),max-width .6s var(--spring),opacity .2s,border-radius .5s}
+.island.show{transform:translate(-50%,0) scale(1);opacity:1;max-width:min(92vw,460px);white-space:normal}
+.island .ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#2563EB}
+.island.err .ic{background:#FF453A}.island.ok .ic{background:#32D74B}
+.island .msg{font-size:14px;font-weight:500;line-height:1.3;opacity:0;transition:opacity .25s .15s}
+.island.show .msg{opacity:1}
+
+/* ---------- RESULT · activity rings ---------- */
+.result{min-height:100svh;color:#fff;background:linear-gradient(150deg,#0B1E3A 0%,#14315E 45%,#1D4ED8 130%);position:relative;overflow:hidden;padding:calc(24px + var(--sat)) 20px 48px}
+.res-card{max-width:560px;margin:32px auto 0;text-align:center;position:relative}
+.rings{width:248px;height:248px;margin:22px auto 6px;position:relative}
+.rings svg{transform:rotate(-90deg);overflow:visible}
+.rings .arc{transition:stroke-dashoffset 1.9s cubic-bezier(.22,1,.36,1)}
+.rings .val{position:absolute;inset:0;display:grid;place-content:center}
+.rings .val b{font-size:46px;font-weight:700;letter-spacing:-1.6px;line-height:1;font-variant-numeric:tabular-nums}
+.rings .val small{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--sky);margin-top:4px}
+.res-card h2{font-size:32px;letter-spacing:-.8px;margin:10px 0 6px}
+.res-card p{color:rgba(255,255,255,.8);font-weight:300;margin:0 auto 20px;max-width:460px}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;border-radius:26px;background:rgba(255,255,255,.08);border:.5px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.legend div{padding:12px 6px;border-radius:18px;background:rgba(255,255,255,.06)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.legend small{font-size:12px;color:rgba(255,255,255,.75)}
+.legend b{display:block;font-size:24px;font-weight:700;letter-spacing:-.5px;margin-top:2px;font-variant-numeric:tabular-nums}
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:16px 0 0;padding:4px;border-radius:999px;background:rgba(255,255,255,.08)}
+.ladder span{font-size:11px;padding:8px 2px;border-radius:999px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ladder span.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2);animation:pop .6s var(--spring) 1.2s both}
+.lvl-kicker{font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--sky)}
+footer.f{font-size:11.5px;color:var(--sec,#6B7280);text-align:center;padding:24px 16px}
+.result footer.f,.hero footer.f{color:rgba(255,255,255,.5)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall 3.2s var(--ease) forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;margin-top:36px;gap:28px}
+  .why{grid-template-columns:1fr}
+  .lockup .meska{height:22px}
+  .lockup{gap:10px}
+  .se-chip{font-size:12.5px;padding:6px 12px 6px 8px}
+  .se-chip img{width:18px;height:18px}
+}
+@media (max-width:380px){
+  .frow{grid-template-columns:96px 1fr}
+  .big-title{font-size:30px}
+  .ladder span{font-size:10px}
+  .rings{width:220px;height:220px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  ::view-transition-old(stage),::view-transition-new(stage){animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ LANDING ============ -->
+<section class="hero" id="landing">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="lockup">
+        <img class="meska" src="assets/meska-white.png" alt="Meska AI" width="640" height="183">
+        <span class="x" aria-hidden="true">×</span>
+        <div class="se-chip"><img src="assets/se-mark.svg" alt=""><span>Schneider <b>Electric</b></span></div>
+      </div>
+      <span class="glass-pill"><span class="dot"></span>Survey open · MEA 2026</span>
+    </div>
+
+    <main class="hero-grid">
+      <div>
+        <div class="kicker">AI Maturity Survey</div>
+        <h1>Where does our team stand <span class="grad">with AI today?</span></h1>
+        <p class="sub">A 5-minute survey for Schneider Electric's MEA Zone Solution Center, Regional Application Center and colleagues across the zone. Your answers shape the AI use cases, case studies and training we build with you.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="startBtn"><span id="startLbl">Start the survey</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <div class="meta">
+            <span>⏱ 5 minutes</span><span>🔒 Confidential</span><span>📱 Works on mobile</span>
+          </div>
+        </div>
+        <div class="resume" id="resume"><span id="resumeTxt">You have a saved draft.</span><button class="linkbtn" id="resetBtn" type="button">Start over</button></div>
+      </div>
+      <div class="hero-card">
+        <h2 style="margin:0 0 4px;font-size:15px;font-weight:600">Who should take it</h2>
+        <p>Everyone. Engineers, managers and support teams all see AI differently, and we need every view.</p>
+        <div class="who">
+          <div class="who-item"><div class="who-ic g">SC</div><div><b>MEA Zone Solution Center</b><small>Solution architects, pre-sales & digital</small></div></div>
+          <div class="who-item"><div class="who-ic">AC</div><div><b>Regional Application Center</b><small>Application, design & project engineers</small></div></div>
+          <div class="who-item"><div class="who-ic">SE</div><div><b>All Schneider colleagues</b><small>Sales, operations & support functions</small></div></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>5</b><small>Steps</small></div>
+          <div class="stat"><b>24</b><small>Questions</small></div>
+          <div class="stat"><b>~5</b><small>Minutes</small></div>
+        </div>
+      </div>
+    </main>
+
+    <div class="why">
+      <div><span class="n">1</span><b>See your AI maturity level</b><p>Get your personal score on a 5-stage scale the moment you submit.</p></div>
+      <div><span class="n">2</span><b>Shape real use cases</b><p>Tell us where tenders, BOQs, proposals and reports eat your week.</p></div>
+      <div><span class="n">3</span><b>Get training that fits</b><p>Results drive a program built on your team's actual projects.</p></div>
+    </div>
+    <footer class="f">Run by Meska AI for Schneider Electric. Results are reported by team and never shared individually outside the program team.</footer>
+  </div>
+</section>
+
+<!-- ============ SURVEY ============ -->
+<section class="survey hidden" id="survey" aria-label="AI maturity survey">
+  <div class="nav" id="nav"><div class="nav-in">
+    <div class="nav-row">
+      <button class="circ glass press" id="navBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="inl-title" id="inlTitle" aria-hidden="true"></div>
+      <div class="step-pill glass" id="stepPill" aria-live="polite"></div>
+    </div>
+    <div class="caps" id="seg" aria-hidden="true"></div>
+  </div></div>
+  <form class="stage" id="stage" novalidate onsubmit="return false"></form>
+  <input class="hp" id="hp" name="company_website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="dock"><div class="dock-in">
+    <button class="circ glass press" id="backBtn" type="button" aria-label="Back"></button>
+    <button class="cta press" id="nextBtn" type="button"><span class="lbl">Continue</span></button>
+  </div></div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section class="result hidden" id="result">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="confetti" id="confetti"></div>
+  <div class="wrap">
+    <div class="topbar"><div class="lockup"><img class="meska" src="assets/meska-white.png" alt="Meska AI"><span class="x" aria-hidden="true">×</span><div class="se-chip"><img src="assets/se-mark.svg" alt=""><span>Schneider <b>Electric</b></span></div></div></div>
+    <div class="res-card">
+      <span class="glass-pill"><span class="dot"></span>Response saved</span>
+      <div class="rings" role="img" id="ringsBox" aria-label="Your AI maturity score">
+        <svg width="248" height="248" viewBox="0 0 248 248" id="ringsSvg"></svg>
+        <div class="val"><b id="scoreNum">0</b><small>AI maturity</small></div>
+      </div>
+      <div class="lvl-kicker" id="lvlKicker">Level</div>
+      <h2 id="resTitle">Thank you!</h2>
+      <p id="resText"></p>
+      <div class="legend">
+        <div><small><i style="background:#60A5FA"></i>Adoption</small><b id="vA">0</b></div>
+        <div><small><i style="background:#3DCD58"></i>Capability</small><b id="vC">0</b></div>
+        <div><small><i style="background:#F5B544"></i>Readiness</small><b id="vR">0</b></div>
+      </div>
+      <div class="ladder" id="ladder"></div>
+      <p style="margin-top:22px;font-size:13px">Please share this survey with your colleagues. The more answers we get, the better the program fits your team.</p>
+      <button class="btn btn-primary" id="shareBtn" style="height:50px">Share survey link</button>
+    </div>
+    <footer class="f">© 2026 Meska AI · Prepared for Schneider Electric MEA</footer>
+  </div>
+</section>
+
+<div class="island" id="toast" role="status" aria-live="polite"><span class="ic" id="toastIc">i</span><span class="msg" id="toastMsg"></span></div>
+
+<script>
+const SPEC = {"sections": [{"key": "profile", "title": "About you", "kicker": "Step 1 · 45 sec", "lead": "So we can group results by team. Your answers are only used in aggregate.", "questions": [{"id": "full_name", "type": "text", "label": "Full name", "required": true, "placeholder": "e.g. Mariam Hassan"}, {"id": "job_title", "type": "text", "label": "Job title", "required": true, "placeholder": "e.g. Application Engineer"}, {"id": "email", "type": "email", "label": "Work email", "required": true, "placeholder": "name@se.com"}, {"id": "team", "type": "single", "label": "Which team are you part of?", "required": true, "options": {"zone_sc": "MEA Zone Solution Center", "rac": "Regional Application Center", "other_se": "Another Schneider Electric team"}}, {"id": "function_area", "type": "single", "label": "Your main area of work", "required": true, "options": {"solution_arch": "Solution architecture & pre-sales", "app_eng": "Application & design engineering", "tender": "Tendering, bids & proposals", "project_eng": "Project engineering & execution", "commissioning": "Testing, commissioning & field services", "digital": "Digital, software & EcoStruxure", "sales": "Sales & business development", "ops": "Operations, supply chain & quality", "support": "Finance, HR, IT & support functions", "leadership": "Leadership & management", "other": "Other"}}, {"id": "role_level", "type": "single", "label": "Your role level", "required": true, "options": {"exec": "Director / head of function", "manager": "Manager / team lead", "senior": "Senior engineer / expert", "engineer": "Engineer / specialist", "junior": "Graduate / junior / intern", "support": "Support / admin"}}, {"id": "country", "type": "single", "label": "Where are you based?", "required": true, "options": {"egypt": "Egypt", "uae": "UAE", "ksa": "Saudi Arabia", "gcc_other": "Other GCC (Qatar, Kuwait, Oman, Bahrain)", "levant": "Levant / Iraq", "north_africa": "North Africa (Morocco, Algeria, Tunisia)", "ssa": "Sub-Saharan Africa", "other": "Other"}}, {"id": "tenure", "type": "single", "label": "Years at Schneider Electric", "required": true, "options": {"lt1": "Less than 1", "1_3": "1–3", "3_7": "3–7", "7p": "More than 7"}}]}, {"key": "adoption", "title": "How you use AI today", "kicker": "Step 2 · 1 min", "lead": "No right or wrong answers. We want the real picture.", "questions": [{"id": "a1_frequency", "type": "single", "label": "How often do you use AI tools for work?", "required": true, "options": {"daily": "Daily", "weekly": "A few times a week", "monthly": "A few times a month", "tried": "Tried it once or twice", "never": "Never"}}, {"id": "a2_tools", "type": "multi", "label": "Which AI tools have you used for work?", "hint": "Select all that apply", "required": true, "exclusive": "none", "options": {"m365_copilot": "Microsoft 365 Copilot", "chatgpt": "ChatGPT", "claude": "Claude", "gemini": "Google Gemini", "se_internal": "Schneider internal AI assistants", "ecostruxure_ai": "AI in EcoStruxure / Industrial Copilot", "eng_software_ai": "AI features in engineering software (ETAP, AutoCAD, EPLAN…)", "deepseek": "DeepSeek", "other": "Other", "none": "None yet"}}, {"id": "a3_uses", "type": "multi", "label": "What do you use AI for?", "hint": "Select all that apply", "required": true, "exclusive": "none", "options": {"writing": "Emails, letters & reports", "summarize": "Summarizing specs, tenders or contracts", "proposals": "Drafting proposals & technical submittals", "excel": "Excel, BOQ/BOM & data analysis", "research": "Research, standards & product info", "calc": "Engineering calculations or design checks", "presentations": "Presentations", "translation": "Arabic / French ↔ English translation", "coding": "Coding, PLC/SCADA scripts or automation", "none": "I don't use AI yet"}}]}, {"key": "capability", "title": "Quick skill check", "kicker": "Step 3 · 1 min", "lead": "Two short scenarios from day-to-day solution work.", "questions": [{"id": "b1_confidence", "type": "scale", "label": "How confident are you using AI to get real work done?", "required": true, "min": 1, "max": 5, "minLabel": "Not at all", "maxLabel": "Very confident"}, {"id": "b2_verify", "type": "single", "label": "An AI tool suggests a breaker rating and cable size for a customer single-line diagram. What do you do?", "required": true, "options": {"verify": "Check it against the standard, catalog or our design tool first", "use": "Use it, AI is usually right", "regenerate": "Ask again until the answer looks right", "dunno": "Not sure"}}, {"id": "b3_prompt", "type": "single", "label": "Which request will get a better answer?", "required": true, "options": {"vague": "“Write a proposal for a data center client.”", "specific": "“Write a 1-page technical proposal for a 2 MW Tier III data center in New Cairo: MV/LV switchgear, UPS and EcoStruxure IT. Formal tone. Include a compliance summary against the client's spec.”", "same": "Both give the same result"}}]}, {"key": "opportunity", "title": "Where AI can help", "kicker": "Step 4 · 1.5 min", "lead": "This shapes the use cases we build with your team.", "questions": [{"id": "c1_time_sinks", "type": "multi", "label": "Which tasks take most of your week?", "hint": "Pick up to 4", "max": 4, "required": true, "options": {"tender_review": "Reading tenders, RFQs & client specs", "compliance": "Compliance matrices & technical deviations", "boq": "BOQ / BOM preparation & pricing", "proposals": "Proposals, quotations & submittals", "drawings": "Single-line diagrams, layouts & drawings", "calcs": "Engineering calculations & product selection", "testing": "FAT / SAT, commissioning & test reports", "emails": "Emails, follow-ups & coordination", "meetings": "Meetings & minutes", "reporting": "Internal reporting & CRM updates", "searching": "Searching for past projects, datasheets & standards", "training": "Training & onboarding others"}}, {"id": "c2_ai_opportunities", "type": "multi", "label": "Where would AI help your team most?", "hint": "Pick up to 4", "max": 4, "required": true, "options": {"tender_ai": "Auto-reading tenders & building compliance matrices", "boq_ai": "Generating BOQ / BOM from specs or drawings", "proposal_ai": "Drafting proposals & technical submittals", "knowledge_ai": "A knowledge assistant for catalogs, standards & past projects", "drawing_ai": "Reviewing single-line diagrams & drawings for errors", "config_ai": "Faster product selection & configuration", "case_study_ai": "Turning finished projects into case studies & references", "report_ai": "Auto-writing test, commissioning & site reports", "analytics_ai": "Energy & asset data analytics for customers", "training_ai": "Upskilling & onboarding new engineers"}}, {"id": "c3_repetitive_hours", "type": "single", "label": "How many hours a week go to repetitive tasks?", "required": true, "options": {"lt2": "Less than 2", "2_5": "2–5 hours", "5_10": "5–10 hours", "10p": "More than 10"}}]}, {"key": "readiness", "title": "Readiness & learning", "kicker": "Step 5 · 1.5 min", "lead": "Last step. Help us design the right program for you.", "questions": [{"id": "d1_policy", "type": "single", "label": "Do you know which AI tools and data you are allowed to use at Schneider?", "required": true, "options": {"clear": "Yes, the rules are clear to me", "unclear": "Something exists but it's unclear", "none": "I haven't seen any rules", "dunno": "I don't know"}}, {"id": "d2_data_sharing", "type": "single", "label": "Have you ever pasted customer or project data into a public AI tool?", "required": true, "options": {"never": "Never", "once": "Once or twice", "often": "Regularly", "prefer_not": "Prefer not to say"}}, {"id": "d3_barriers", "type": "multi", "label": "What holds you back from using AI more?", "hint": "Select all that apply", "required": true, "exclusive": "none", "options": {"dont_know": "I don't know how to use it well", "no_time": "No time to learn", "rules": "Not sure what's allowed", "privacy": "Customer data & confidentiality concerns", "accuracy": "I don't trust the technical accuracy", "no_access": "No access to approved tools or licenses", "language": "Weak results in Arabic or French", "value": "I don't see the value for my job", "none": "Nothing, I'm ready"}}, {"id": "d4_training_format", "type": "single", "label": "How would you prefer to learn?", "required": true, "options": {"workshop": "Hands-on workshop", "usecase": "Sessions built on my team's real projects", "videos": "Short videos", "coaching": "1:1 coaching", "self": "Self-paced online course"}}, {"id": "d5_interest", "type": "scale", "label": "How interested are you in AI training?", "required": true, "min": 1, "max": 5, "minLabel": "Not interested", "maxLabel": "Very interested"}, {"id": "d6_wish", "type": "textarea", "label": "If AI could take one task off your plate tomorrow, what would it be?", "required": false, "placeholder": "e.g. Building the compliance matrix for every new tender"}, {"id": "d7_use_case", "type": "textarea", "label": "Have you already used AI on a project or task with a good result? Tell us briefly.", "hint": "Optional. Strong stories may become internal case studies.", "required": false, "placeholder": "What was the task, what did you do, what did you save?"}]}]};
+const API = "https://exhlhdkliuuvqpkwnlhz.supabase.co";
+const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV4aGxoZGtsaXV1dnFwa3dubGh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3ODA3MjUsImV4cCI6MjExMDM1NjcyNX0.qEG8FzVWBGl_Okb29QYbXs-b-gOAzIgb8f3JdmSgvlM";
+const IS_TEST = new URLSearchParams(location.search).get("test") === "1";
+const STORE = "se_ai_survey_v1";
+const LEVELS = ["Aware","Explorer","User","Practitioner","Champion"];
+const LEVEL_TEXT = {
+  Aware:"You know AI matters but haven't made it part of your work yet. Short, practical sessions on your real tasks will move you fast.",
+  Explorer:"You've started trying AI. The next step is turning occasional use into reliable habits on tenders, proposals and reports.",
+  User:"AI is part of your week. Sharper prompting and verification habits will make it trustworthy for engineering work.",
+  Practitioner:"You use AI with skill and care. You're well placed to build team workflows and coach colleagues.",
+  Champion:"You're an AI leader on the team. Your experience can drive pilots and internal case studies."
+};
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  arrow:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
+  send:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
+};
+const ALLQ = SPEC.sections.flatMap(s=>s.questions);
+const findQ = id => ALLQ.find(q=>q.id===id);
+const haptic = () => { if(navigator.vibrate) navigator.vibrate(8); };
+
+let state = {answers:{}, step:0, started:null};
+try { const s = JSON.parse(localStorage.getItem(STORE)||"null"); if (s && s.answers && typeof s.step==="number") state = s; } catch(e){}
+state.step = Math.min(Math.max(0, state.step|0), SPEC.sections.length-1);
+const save = () => { try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){} };
+const hasDraft = () => Object.keys(state.answers).length > 0;
+
+/* ---- Dynamic Island toast ---- */
+function toast(msg, kind="info"){
+  const t=$("#toast"); t.classList.remove("show","err","ok");
+  if(kind!=="info") t.classList.add(kind);
+  $("#toastIc").textContent = kind==="err" ? "!" : kind==="ok" ? "✓" : "i";
+  $("#toastMsg").textContent = msg;
+  void t.offsetWidth; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"), kind==="err"?3600:2600);
+}
+
+function show(id){ ["landing","survey","result"].forEach(x=>$("#"+x).classList.toggle("hidden", x!==id)); window.scrollTo({top:0}); }
+
+function landingState(){
+  const d = hasDraft();
+  $("#startLbl").textContent = d ? "Continue survey" : "Start the survey";
+  $("#resume").classList.toggle("on", d);
+  if(d) $("#resumeTxt").textContent = `Draft saved on step ${state.step+1} of ${SPEC.sections.length}.`;
+}
+
+function renderNav(){
+  const n = SPEC.sections.length, i = state.step;
+  $("#seg").innerHTML = SPEC.sections.map((_,k)=>`<i class="${k<i?'done':k===i?'now':''}"></i>`).join("");
+  $("#stepPill").innerHTML = `<b>${i+1}</b>/ ${n}`;
+  $("#stepPill").setAttribute("aria-label", `Step ${i+1} of ${n}`);
+  $("#inlTitle").textContent = SPEC.sections[i].title;
+  const first = i===0;
+  $("#backBtn").innerHTML = (first?ICON.close:ICON.back) + `<span class="sr">${first?'Exit survey':'Back'}</span>`;
+  $("#backBtn").setAttribute("aria-label", first?"Exit survey":"Back");
+  $("#navBack").innerHTML = first?ICON.close:ICON.back;
+  $("#navBack").setAttribute("aria-label", first?"Exit survey":"Back");
+  setCta();
+}
+function setCta(){
+  const last = state.step===SPEC.sections.length-1, b=$("#nextBtn");
+  b.classList.toggle("final", last);
+  b.innerHTML = `<span class="lbl">${last ? "Submit "+ICON.send : "Continue "+ICON.arrow}</span>`;
+}
+
+/* ---- question renderers ---- */
+const reqMark = q => q.required ? ' <span class="req" aria-hidden="true">*</span>' : '';
+function rowField(q){
+  const v = state.answers[q.id]||"";
+  const ac = q.type==="email" ? 'inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"' : (q.id==="full_name" ? 'autocomplete="name" autocapitalize="words"' : 'autocomplete="organization-title"');
+  const short = {full_name:"Name", job_title:"Job title", email:"Work email"}[q.id] || q.label;
+  return `<label class="q frow" id="q_${q.id}" for="f_${q.id}"><span class="fl">${esc(short)}${reqMark(q)}</span>
+    <input id="f_${q.id}" type="${q.type}" ${ac} enterkeyhint="next" maxlength="${q.type==='email'?160:120}" placeholder="${esc(q.placeholder||'Required')}" value="${esc(v)}" ${q.required?'required aria-required="true"':''} aria-describedby="fe_${q.id}"></label>`;
+}
+function qHTML(q){
+  const v = state.answers[q.id];
+  const head = `<div class="hdr"><span class="q-label" id="l_${q.id}">${esc(q.label)}${reqMark(q)}</span>${q.type==='multi'&&q.max?`<span class="cnt" id="c_${q.id}"></span>`:''}</div>${q.hint?`<div class="q-hint" id="h_${q.id}">${esc(q.hint)}</div>`:''}`;
+  let body = "";
+  if (q.type==="textarea"){
+    const max = q.id==='d7_use_case'?1500:1000;
+    body = `<div class="card"><textarea class="field" id="f_${q.id}" maxlength="${max}" placeholder="${esc(q.placeholder||'Optional')}" aria-labelledby="l_${q.id}">${esc(v||'')}</textarea><div class="tcount" id="tc_${q.id}">${(v||'').length} / ${max}</div></div>`;
+  } else if (q.type==="single"||q.type==="multi"){
+    const sel = q.type==="multi" ? (v||[]) : [v];
+    const role = q.type==="single" ? "radio" : "checkbox";
+    body = `<div class="card list" role="${q.type==='single'?'radiogroup':'group'}" aria-labelledby="l_${q.id}">` + Object.entries(q.options).map(([k,t])=>
+      `<button type="button" class="opt ${q.type}" role="${role}" data-q="${q.id}" data-v="${k}" aria-checked="${sel.includes(k)}">${q.type==='multi'?`<span class="mk">${ICON.check}</span>`:''}<span class="tx">${esc(t)}</span>${q.type==='single'?`<span class="ck">${ICON.tick}</span>`:''}</button>`).join("") + `</div>`;
+  } else if (q.type==="scale"){
+    let b=""; for(let i=q.min;i<=q.max;i++) b+=`<button type="button" role="radio" data-q="${q.id}" data-s="${i}" aria-checked="${v==i}" aria-label="${i}${i===q.min?' – '+esc(q.minLabel):i===q.max?' – '+esc(q.maxLabel):''}">${i}</button>`;
+    body = `<div class="scale-wrap"><div class="scale" role="radiogroup" aria-labelledby="l_${q.id}"><span class="thumb"></span>${b}</div><div class="scale-lab"><span>${esc(q.minLabel)}</span><span>${esc(q.maxLabel)}</span></div></div>`;
+  }
+  return `<div class="q" id="q_${q.id}">${head}${body}<div class="q-err" role="alert">Please answer this question.</div></div>`;
+}
+function stepHTML(sec){
+  let out="", buf=[];
+  const flush=()=>{ if(!buf.length) return;
+    out += `<div class="formgroup"><div class="card">${buf.map(rowField).join("")}</div><div class="form-errs" id="formErrs" role="alert"></div><div class="form-foot">Used only to follow up on your answers. Never shared outside the program team.</div></div>`; buf=[]; };
+  for(const q of sec.questions){ if(q.type==="text"||q.type==="email") buf.push(q); else { flush(); out+=qHTML(q); } }
+  flush();
+  return out;
+}
+
+let titleObs;
+function renderStep(dir){
+  const sec = SPEC.sections[state.step];
+  const html = `<div class="brandline"><img class="m lm-light" src="assets/meska-dark.png" alt="Meska AI"><img class="m lm-dark" src="assets/meska-white.png" alt=""><span aria-hidden="true">×</span><img class="s" src="assets/se-mark.svg" alt="">Schneider Electric</div>
+    <div class="step-kicker">${esc(sec.kicker)}</div><h1 class="big-title" id="bigTitle" tabindex="-1">${esc(sec.title)}</h1><p class="lead">${esc(sec.lead)}</p>${stepHTML(sec)}`;
+  const apply = () => {
+    $("#stage").innerHTML = useVT ? html : `<div class="step-anim ${dir<0?'back':''}">${html}</div>`;
+    renderNav(); bindStep();
+    sec.questions.forEach(q=>{ if(q.type==="multi") syncMax(q); if(q.type==="scale") moveThumb(q.id, true); });
+    window.scrollTo({top:0});
+    observeTitle();
+  };
+  const useVT = !!document.startViewTransition && !REDUCE && dir!==0;
+  if(useVT){ document.documentElement.dataset.dir = dir<0?"back":"fwd"; document.startViewTransition(apply); }
+  else apply();
+}
+function observeTitle(){
+  if(titleObs) titleObs.disconnect();
+  const t=$("#bigTitle"); if(!t || !("IntersectionObserver" in window)) return;
+  titleObs = new IntersectionObserver(([e])=>$("#nav").classList.toggle("compact", !e.isIntersecting && e.boundingClientRect.top<80), {rootMargin:"-70px 0px 0px 0px"});
+  titleObs.observe(t);
+}
+
+function moveThumb(id, instant){
+  const box = document.querySelector(`#q_${id} .scale`); if(!box) return;
+  const thumb = box.querySelector(".thumb"); const btn = box.querySelector('[aria-checked="true"]');
+  if(!btn){ thumb.style.opacity=0; return; }
+  if(instant) thumb.style.transition="none";
+  thumb.style.width = btn.offsetWidth+"px"; thumb.style.transform = `translateX(${btn.offsetLeft-3}px)`; thumb.style.opacity=1;
+  if(instant) requestAnimationFrame(()=>thumb.style.transition="");
+}
+function syncMax(q){
+  const v = state.answers[q.id]||[];
+  $$(`#q_${q.id} .opt`).forEach(b=>{ b.disabled = !!q.max && v.length>=q.max && !v.includes(b.dataset.v); });
+  const c = $("#c_"+q.id);
+  if(c){ c.textContent = `${v.length} of ${q.max}`; c.classList.toggle("full", v.length>=q.max); }
+}
+function clearErr(el){ const q=el.closest(".q"); if(q) q.classList.remove("err"); const fe=$("#formErrs"); if(fe && !$$(".frow.err").length) fe.textContent=""; }
+
+function bindStep(){
+  $$("#stage input, #stage textarea").forEach(el=>{
+    el.addEventListener("input", ()=>{
+      state.answers[el.id.slice(2)] = el.value; save(); clearErr(el);
+      const tc=$("#tc_"+el.id.slice(2)); if(tc) tc.textContent = `${el.value.length} / ${el.maxLength}`;
+    });
+    if(el.tagName==="INPUT") el.addEventListener("keydown", e=>{
+      if(e.key!=="Enter") return; e.preventDefault();
+      const ins=$$("#stage .frow input"), i=ins.indexOf(el);
+      if(i>-1 && i<ins.length-1) ins[i+1].focus(); else { el.blur(); const nx=$("#stage .opt"); if(nx) nx.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"center"}); }
+    });
+  });
+  $$("#stage .opt").forEach(b=>b.addEventListener("click", ()=>{
+    const q = findQ(b.dataset.q), k = b.dataset.v;
+    if(q.type==="single"){ state.answers[q.id]=k; $$(`#q_${q.id} .opt`).forEach(x=>x.setAttribute("aria-checked", x===b)); }
+    else {
+      let arr = (state.answers[q.id]||[]).slice();
+      if(arr.includes(k)) arr = arr.filter(x=>x!==k);
+      else if(q.exclusive && k===q.exclusive) arr=[k];
+      else { arr = arr.filter(x=>x!==q.exclusive); if(q.max && arr.length>=q.max){ toast(`Pick up to ${q.max}`); return; } arr.push(k); }
+      state.answers[q.id]=arr;
+      $$(`#q_${q.id} .opt`).forEach(x=>x.setAttribute("aria-checked", arr.includes(x.dataset.v)));
+      syncMax(q);
+    }
+    haptic(); clearErr(b); save();
+  }));
+  $$("#stage .scale button").forEach(b=>b.addEventListener("click", ()=>{
+    const id=b.dataset.q; state.answers[id]=+b.dataset.s;
+    $$(`#q_${id} .scale button`).forEach(x=>x.setAttribute("aria-checked", x===b));
+    moveThumb(id); haptic(); clearErr(b); save();
+  }));
+  // arrow-key support inside radio groups
+  $$('#stage [role="radiogroup"]').forEach(g=>g.addEventListener("keydown", e=>{
+    if(!["ArrowDown","ArrowUp","ArrowLeft","ArrowRight"].includes(e.key)) return;
+    const items=[...g.querySelectorAll('[role="radio"]')], i=items.indexOf(document.activeElement); if(i<0) return;
+    e.preventDefault(); const n=items[(i+(e.key==="ArrowDown"||e.key==="ArrowRight"?1:-1)+items.length)%items.length]; n.focus(); n.click();
+  }));
+}
+
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+function validStep(){
+  let first=null; const msgs=[];
+  for(const q of SPEC.sections[state.step].questions){
+    const v = state.answers[q.id]; let ok = true;
+    if(q.required){
+      if(q.type==="multi") ok = Array.isArray(v) && v.length>0;
+      else if(q.type==="email") ok = EMAIL_RE.test((v||"").trim());
+      else if(q.type==="text") ok = (v||"").trim().length>=2;
+      else ok = v!==undefined && v!==null && v!=="";
+    }
+    const el=$("#q_"+q.id); el.classList.remove("err"); if(!ok){ void el.offsetWidth; el.classList.add("err"); }
+    if(!ok && (q.type==="text"||q.type==="email")) msgs.push(q.type==="email" ? "Enter a valid work email." : `Enter your ${q.id==="full_name"?"full name":"job title"}.`);
+    if(!ok && !first) first=el;
+  }
+  const fe=$("#formErrs"); if(fe) fe.textContent = msgs.join(" ");
+  if(first){
+    first.scrollIntoView({behavior:REDUCE?"auto":"smooth", block:"center"});
+    const inp=first.querySelector("input"); if(inp) setTimeout(()=>inp.focus({preventScroll:true}),350);
+    toast("Complete the highlighted questions","err");
+  }
+  return !first;
+}
+
+/* ---- submission ---- */
+const ERR_TEXT = {
+  invalid_email:"Please check your email address.",
+  invalid_name:"Please check your name.",
+  invalid_title:"Please check your job title.",
+  too_many_submissions:"This email has already submitted several times today. Thank you!",
+  text_too_long:"One of your written answers is too long. Please shorten it.",
+  payload_too_large:"Your answers are too long. Please shorten the text fields."
+};
+const ERR_Q = {invalid_email:"email", invalid_name:"full_name", invalid_title:"job_title"};
+let submitting = false;
+async function submit(){
+  if(submitting) return; submitting = true;
+  const btn=$("#nextBtn"); btn.disabled=true; btn.innerHTML='<span class="lbl"><span class="spinner"></span> Saving…</span>';
+  const dur = state.started ? Math.round((Date.now()-state.started)/1000) : null;
+  const p = Object.assign({}, state.answers, {
+    full_name:(state.answers.full_name||"").trim(), job_title:(state.answers.job_title||"").trim(),
+    email:(state.answers.email||"").trim().toLowerCase(),
+    lang:"en", duration_sec: dur && dur>0 && dur<604800 ? dur : null,
+    user_agent: navigator.userAgent.slice(0,300), is_test: IS_TEST, hp: $("#hp").value
+  });
+  let code="";
+  try{
+    const ctl = new AbortController(); const to=setTimeout(()=>ctl.abort(), 20000);
+    const r = await fetch(`${API}/rest/v1/rpc/submit_schneider_ai_survey`, {method:"POST", signal:ctl.signal,
+      headers:{"Content-Type":"application/json", apikey:KEY, Authorization:"Bearer "+KEY}, body: JSON.stringify({p})});
+    clearTimeout(to);
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok || !j.ok){ code = String((j && j.message) || "save_failed"); throw new Error(code); }
+    try{ localStorage.removeItem(STORE); }catch(e){}
+    state = {answers:{}, step:0, started:null};
+    showResult(j, p);
+  }catch(e){
+    submitting=false; btn.disabled=false; setCta();
+    const m = code || "network";
+    const key = Object.keys(ERR_TEXT).find(k=>m.includes(k));
+    if(key){
+      toast(ERR_TEXT[key],"err");
+      const qid = ERR_Q[key];
+      if(qid){ const si = SPEC.sections.findIndex(s=>s.questions.some(q=>q.id===qid)); state.step=si; save(); renderStep(-1); setTimeout(()=>{ const el=$("#q_"+qid); if(el){ el.classList.add("err"); el.scrollIntoView({block:"center"}); } }, 500); }
+    } else if(m.startsWith("invalid_")){
+      const qid = m.replace(/^invalid_/,"").trim();
+      const si = SPEC.sections.findIndex(s=>s.questions.some(q=>q.id===qid));
+      toast("One answer needs another look. Please review it.","err");
+      if(si>-1){ state.answers[qid] = undefined; state.step=si; save(); renderStep(-1); }
+    } else {
+      toast(navigator.onLine===false ? "You're offline. Your answers are saved. Tap Submit when you're back online." : "Couldn't save. Your answers are kept. Please tap Submit again.","err");
+    }
+  }
+}
+
+function localScores(p){
+  const a1={daily:100,weekly:75,monthly:50,tried:25}[p.a1_frequency]||0;
+  const uses=(p.a3_uses||[]).filter(x=>x!=="none").length;
+  const sa=.6*a1+.4*Math.min(uses,5)*20;
+  const self=(Math.min(Math.max(p.b1_confidence||1,1),5)-1)*25;
+  const b2={verify:100,regenerate:25}[p.b2_verify]||0, b3=p.b3_prompt==="specific"?100:0;
+  const sc=.2*self+.4*b2+.4*b3;
+  const d1={clear:100,unclear:50}[p.d1_policy]||0, d2={never:100,once:40,prefer_not:30}[p.d2_data_sharing]||0, d5=(Math.min(Math.max(p.d5_interest||1,1),5)-1)*25;
+  const sr=.3*d1+.4*d2+.3*d5;
+  return {sa,sc,sr};
+}
+
+function ringsSVG(){
+  const defs = [["A",104,"#60A5FA","#2563EB"],["C",78,"#7BE495","#2FB44B"],["R",52,"#FFD27A","#F59E0B"]];
+  let s = `<defs>${defs.map(([k,,a,b])=>`<linearGradient id="g${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join("")}</defs>`;
+  for(const [k,r,c] of defs){
+    const C = (2*Math.PI*r).toFixed(1);
+    s += `<circle cx="124" cy="124" r="${r}" fill="none" stroke="${c}" stroke-opacity=".18" stroke-width="20"/>`+
+         `<circle class="arc" id="arc${k}" data-c="${C}" cx="124" cy="124" r="${r}" fill="none" stroke="url(#g${k})" stroke-width="20" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>`;
+  }
+  return s;
+}
+
+function countUp(el, to, ms=1400){
+  if(REDUCE){ el.textContent = to; return; }
+  const t0=performance.now();
+  const f=t=>{ const k=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-k,3); el.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+
+function showResult(j,p){
+  show("result");
+  const ls = localScores(p);
+  const sa = Math.round(j.adoption ?? ls.sa), sc = Math.round(j.capability ?? ls.sc), sr = Math.round(j.readiness ?? ls.sr);
+  const score = Math.round(j.score ?? 0), lvl = Math.min(5,Math.max(1,j.level||1)), label = j.label||LEVELS[lvl-1];
+  $("#lvlKicker").textContent = `Level ${lvl} of 5`;
+  $("#resTitle").textContent = label;
+  const first = (p.full_name||"").split(" ")[0];
+  $("#resText").textContent = `Thank you${first?", "+first:""}. ${LEVEL_TEXT[label]||""}`;
+  $("#ringsBox").setAttribute("aria-label", `Overall AI maturity ${score} of 100. Adoption ${sa}, capability ${sc}, readiness ${sr}.`);
+  $("#ladder").innerHTML = LEVELS.map((l,i)=>`<span class="${i+1===lvl?'on':''}" title="${l}">${l}</span>`).join("");
+  $("#ringsSvg").innerHTML = ringsSVG();
+  requestAnimationFrame(()=>setTimeout(()=>{
+    [["A",sa],["C",sc],["R",sr]].forEach(([k,v],i)=>{
+      const a=$("#arc"+k), C=+a.dataset.c; a.style.transitionDelay=(i*.15)+"s";
+      a.style.strokeDashoffset = C*(1-Math.max(v,1)/100);
+      countUp($("#v"+k), v, 1500);
+    });
+    countUp($("#scoreNum"), score, 1700);
+  },250));
+  if(!REDUCE){
+    const c=$("#confetti"), cols=["#3DCD58","#93C5FD","#fff","#2563EB","#F5B544"]; c.innerHTML="";
+    for(let i=0;i<46;i++){ const e=document.createElement("i"); e.style.left=Math.random()*100+"%"; e.style.background=cols[i%5]; e.style.animationDelay=(Math.random()*.8)+"s"; e.style.transform=`rotate(${Math.random()*360}deg)`; c.appendChild(e); }
+  }
+}
+
+/* ---- wiring ---- */
+function goBack(){
+  if(state.step===0){ show("landing"); landingState(); return; }
+  state.step--; save(); renderStep(-1);
+}
+$("#startBtn").addEventListener("click", ()=>{
+  const resumed = hasDraft();
+  if(!state.started) state.started=Date.now(); save();
+  show("survey"); renderStep(0);
+  if(resumed) toast("Welcome back. We kept your answers.","ok");
+  setTimeout(()=>{ const t=$("#bigTitle"); if(t) t.focus({preventScroll:true}); }, 60);
+});
+$("#resetBtn").addEventListener("click", ()=>{
+  state = {answers:{}, step:0, started:null}; try{ localStorage.removeItem(STORE); }catch(e){}
+  landingState(); toast("Draft cleared","ok");
+});
+$("#nextBtn").addEventListener("click", ()=>{
+  if(submitting) return;
+  if(!validStep()) return;
+  if(state.step===SPEC.sections.length-1) return submit();
+  state.step++; save(); renderStep(1);
+});
+$("#backBtn").addEventListener("click", goBack);
+$("#navBack").addEventListener("click", goBack);
+$("#shareBtn").addEventListener("click", async ()=>{
+  const url = location.origin + location.pathname;
+  try{
+    if(navigator.share){ await navigator.share({title:"Schneider Electric AI Maturity Survey", url}); return; }
+    await navigator.clipboard.writeText(url); toast("Link copied","ok");
+  }catch(e){ if(e && e.name!=="AbortError") toast(url); }
+});
+window.addEventListener("online", ()=>{ if(!$("#survey").classList.contains("hidden")) toast("Back online","ok"); });
+landingState();
+
+// Keep the action bar clear of any host-injected badge (e.g. the Netlify badge iframe)
+function fitBadge(){
+  const f = document.getElementById("nl-badge-frame");
+  let h = 0;
+  const d = document.querySelector(".dock-in");
+  if(f && d){ const r = f.getBoundingClientRect(), dr = d.getBoundingClientRect();
+    if(r.height>0 && r.height<200 && r.top < innerHeight && dr.right > r.left) h = Math.max(0, Math.round(innerHeight - r.top)); }
+  document.documentElement.style.setProperty("--badge", h ? (h+4)+"px" : "0px");
+}
+new MutationObserver(fitBadge).observe(document.body,{childList:true});
+setInterval(fitBadge, 1500); window.addEventListener("load", fitBadge);
+window.addEventListener("resize", ()=>{ fitBadge(); SPEC.sections[state.step].questions.filter(q=>q.type==="scale").forEach(q=>moveThumb(q.id,true)); });
+</script>
+</body>
+</html>
